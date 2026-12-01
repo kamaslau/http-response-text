@@ -2,8 +2,12 @@
 
 # Misc (OS, etc.)
 .DS_Store
+*.pem
 
 # Node.js
-node_modules
-npm-debug.log*
+/node_modules
 .pnpm-debug.log*
+
+# TypeScript
+next-env.d.ts
+tsconfig.tsbuildinfo
