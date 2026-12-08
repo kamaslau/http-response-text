@@ -11,25 +11,23 @@ In-takes HTTP status code and language code (default to 'en'), spits out respons
 
 Based on [MDN web docs for HTTP response status codes](https://developer.mozilla.org/en-US/docs/Web/HTTP/Status).
 
-## Supported Languages
+## Languages Supported (sorted alphabetically)
 
-- English (`en`, default)
-- German (`de`)
-- Spanish (`es`)
-- French (`fr`)
-- Japanese (`ja`)
 - Chinese (`zh`) — see [why Chinese uses `zh` instead of `cn`](#why-chinese-uses-zh-instead-of-cn)
+- English (`en`, default)
+- French (`fr`)
+- German (`de`)
+- Japanese (`ja`)
+- Spanish (`es`)
 
-To get all supported language codes, use [listLanguages](#listing-available-languages).
+Use [listLanguages](#listing-available-languages) to list all supported languages in code.
 
 ## Usage
 
 ```bash
-# PNPM (recommended)
-pnpm add http-response-text
+pnpm add http-response-text # PNPM (recommended)
 
-# Or NPM
-npm i http-response-text
+npm i http-response-text # NPM
 ```
 
 Import the `getStatus` method and call it with a numeric status code and, optionally, a language code string — `"en"` (default), `"de"`, `"es"`, `"fr"`, `"ja"` or `"zh"`.
@@ -70,7 +68,7 @@ console.log(zhMessage);
 // Output: 未找到
 ```
 
-For example, the snippet below rejects a user-supplied identifier that is not a valid MongoDB ObjectId before querying the database:
+For example, the snippet below rejects an identifier (possibly user-supplied) that is not a valid MongoDB ObjectId before querying the database:
 
 ```javascript
 import { getStatus } from "http-response-text";
@@ -101,7 +99,11 @@ if (!ObjectId.isValid(id)) return await getStatus(404);
 The `statusCode` and `languageCode` types ship with the package, so wrappers and configuration objects can be annotated without relying on deep imports:
 
 ```typescript
-import { getStatus, type languageCode, type statusCode } from "http-response-text";
+import {
+  getStatus,
+  type languageCode,
+  type statusCode,
+} from "http-response-text";
 
 const respond = async (code: statusCode, lang: languageCode = "en") =>
   (await getStatus(code, lang)).message;
@@ -134,7 +136,7 @@ if (!(await listLanguages()).has(requested)) {
 
 ### Why Chinese uses `zh` instead of `cn`?
 
-`zh` is the ISO 639-1 language code for Chinese, while `CN` is the ISO 3166-1 alpha-2 country code for China (People's Republic of China). A language code identifies a language, not a country, so `cn` alone is not a valid language identifier.
+`zh` is the ISO 639-1 language code for Chinese, while `CN` is the ISO 3166-1 alpha-2 country code for China (People's Republic of China, including Taiwan province, and its special administrative regions like Hong Kong and Macao). A language code identifies a language, not a country, so `cn` alone is not a valid language identifier.
 
 Regional variants combine both in a BCP 47 tag, such as `zh-CN` for Simplified Chinese as used in China. This package accepts only the base language code, so use `zh`:
 
