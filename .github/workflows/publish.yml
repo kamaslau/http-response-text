@@ -19,7 +19,7 @@ jobs:
       - name: Verify the tag matches the package version
         run: |
           tag="${GITHUB_REF_NAME#v}"
-          version="$(npm pkg get version | tr -d '"')"
+          version="$(node -p "JSON.parse(require('fs').readFileSync('package.json','utf8')).version")"
           if [ "$tag" != "$version" ]; then
             echo "::error::Tag '${GITHUB_REF_NAME}' does not match the package version '${version}'. Bump 'version' in package.json or retag the release."
             exit 1
@@ -45,4 +45,4 @@ jobs:
             exit 1
           fi
 
-      - run: npm publish --provenance --ignore-scripts
+      - run: pnpm publish --provenance --no-git-checks --ignore-scripts
