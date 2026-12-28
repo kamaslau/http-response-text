@@ -62,7 +62,7 @@ pnpm test
 
 ### Release-age quarantine
 
-`pnpm-workspace.yaml` sets `minimumReleaseAge: 1440`, so pnpm refuses dependency versions published in the last 24 hours and also verifies the committed lockfile against that rule — including in CI. An intentional upgrade that lands inside the window fails with `ERR_PNPM_MINIMUM_RELEASE_AGE_VIOLATION`.
+`pnpm-workspace.yaml` sets `minimumReleaseAge: 60`, so pnpm refuses dependency versions published in the last 60 minutes and also verifies the committed lockfile against that rule — including in CI. An intentional upgrade that lands inside the window fails with `ERR_PNPM_MINIMUM_RELEASE_AGE_VIOLATION`.
 
 The remedy is a **temporary** exemption for the exact versions involved:
 
