@@ -3,7 +3,7 @@
   "version": "0.14.1",
   "author": "Lau, Kamas <kamaslau@dingtalk.com> (https://www.kamaslau.com/)",
   "license": "MIT",
-  "description": "In-takes HTTP status code and language code (default to 'en'), spits out human-readable response text.",
+  "description": "Intakes HTTP status code and language code (default to 'en'), spits out human-readable response text.",
   "keywords": [
     "HTTP code",
     "HTTP status",
@@ -17,7 +17,7 @@
   "devEngines": {
     "packageManager": {
       "name": "pnpm",
-      "version": "12.30.1",
+      "version": "12.31.0",
       "onFail": "warn"
     }
   },
@@ -43,8 +43,8 @@
   },
   "devDependencies": {
     "@tsconfig/node26": "^26",
-    "@types/node": "^26",
-    "eslint": "^10",
+    "@types/node": "^26.6.12",
+    "eslint": "^10.17.0",
     "husky": "^9.1.7",
     "typescript": "^6"
   },
